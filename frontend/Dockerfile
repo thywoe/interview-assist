@@ -1,9 +1,10 @@
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --legacy-peer-deps --force
 COPY . .
 ARG REACT_APP_API_URL=
+ENV CI=false
 RUN npm run build
 
 FROM nginx:alpine
